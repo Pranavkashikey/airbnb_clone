@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --color-rausch: #FF385C;
+  --color-text: #222222;
+  --color-muted: #717171;
+  --color-border: #DDDDDD;
+  --font-sans: "Circular", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --shadow-card: 0 6px 16px rgba(0,0,0,0.12);
+  --radius-lg: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #222222;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Hero gallery hover zoom --- */
+.hero-tile {
+  overflow: hidden;
+}
+.hero-tile img {
+  transition: transform 0.35s ease;
+}
+.hero-tile:hover img {
+  transform: scale(1.04);
+}
+
+/* --- Modal fade/scale in --- */
+@keyframes overlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalRise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.overlay-anim {
+  animation: overlayFade 0.22s ease both;
+}
+.modal-anim {
+  animation: modalRise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* --- Lightbox image crossfade --- */
+@keyframes lightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lightbox-img {
+  animation: lightboxFade 0.25s ease both;
+}
+
+/* --- Save/heart pulse --- */
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.25); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.heart-pulse {
+  animation: heartPulse 0.35s ease;
+}
+
+/* --- Sticky booking card shadow on scroll --- */
+.book-card {
+  box-shadow: var(--shadow-card);
+}
